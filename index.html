@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concours Côte d'Ivoire - David Ipote</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f8f9fa;
+    }
+
+    /* Page de bienvenue animée */
+    #welcome {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff7900, #ffffff, #009543);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #222;
+      font-size: 2em;
+      font-weight: bold;
+      animation: fadeOut 3s ease-in-out forwards;
+      animation-delay: 2.5s;
+      z-index: 10;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    /* En-tête */
+    header {
+      background: linear-gradient(90deg, #ff7900, white, #009543);
+      padding: 15px;
+      text-align: center;
+      color: #333;
+      font-weight: bold;
+      font-size: 1.3em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Barre de recherche */
+    .search-container {
+      text-align: center;
+      margin: 20px auto;
+    }
+
+    #searchBar {
+      width: 80%;
+      padding: 10px;
+      border-radius: 30px;
+      border: 2px solid #ff7900;
+      font-size: 16px;
+      outline: none;
+    }
+
+    /* Grille des concours */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: #000;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+      background: #fffcf5;
+    }
+
+    .card img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1em;
+      color: #333;
+    }
+
+    /* Bouton WhatsApp flottant */
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page de bienvenue -->
+  <div id="welcome">
+    Bienvenue sur le site de David Ipote 🇨🇮
+  </div>
+
+  <!-- En-tête -->
+  <header>
+    📚 Sujets / Cours Gratuits des Concours en Côte d'Ivoire
+  </header>
+
+  <!-- Barre de recherche -->
+  <div class="search-container">
+    <input type="text" id="searchBar" placeholder="Rechercher un concours (ENA, Police, INFAS...)" onkeyup="filterCards()">
+  </div>
+
+  <!-- Grille de concours -->
+  <div class="grid" id="concoursGrid">
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20ENA" class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/fr/e/e4/ENA_CI_logo.png">
+      <h3>Concours de l'ENA</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20des%20concours%20administratifs" class="card">
+      <h3>Concours Administratifs</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20INFJ" class="card">
+      <h3>Concours de l'INFJ</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20CAFOP" class="card">
+      <h3>Concours du CAFOP</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20ENS" class="card">
+      <h3>Concours de l'ENS</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20INFS" class="card">
+      <h3>Concours de l'INFS</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20Police" class="card">
+      <h3>Concours de Police</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20Gendarmerie" class="card">
+      <h3>Concours de Gendarmerie</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20INFAS" class="card">
+      <h3>Concours de l'INFAS</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20INJS" class="card">
+      <h3>Concours de l'INJS</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20EFA" class="card">
+      <h3>Concours de l'EFA (AFA)</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20ENSOA" class="card">
+      <h3>Concours de l'ENSOA</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20Eaux%20et%20Forêts" class="card">
+      <h3>Concours des Eaux et Forêts</h3>
+    </a>
+
+    <a href="https://wa.me/2250508179442?text=Je%20veux%20les%20fichiers%20du%20concours%20INSAAC" class="card">
+      <h3>Concours de l'INSAAC</h3>
+    </a>
+  </div>
+
+  <!-- Bouton WhatsApp global -->
+  <a href="https://wa.me/2250508179442?text=Bonjour%20David,%20je%20veux%20plus%20d'informations%20sur%20les%20concours" target="_blank" class="whatsapp">💬</a>
+
+  <!-- Script de recherche -->
+  <script>
+    function filterCards() {
+      const input = document.getElementById("searchBar").value.toLowerCase();
+      const cards = document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(input) ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
